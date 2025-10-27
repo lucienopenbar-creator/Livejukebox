@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: jukebox-backend
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node index.js"
+    envVars:
+      - key: ADMIN_PASSWORD
+        value: changeme
+      - key: JWT_SECRET
+        generateValue: true
+    autoDeploy: true
+    region: frankfurt

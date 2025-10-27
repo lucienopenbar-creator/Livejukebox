@@ -1,0 +1,10 @@
+services:
+  - type: static_site
+    name: jukebox-frontend
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_BACKEND_URL
+        sync: false
+    autoDeploy: true
+    region: frankfurt
